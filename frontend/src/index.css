@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global base styles */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-gray-100 dark:bg-gray-900 
+           text-gray-900 dark:text-gray-100
+           antialiased min-h-screen;
+  }
+}
+
+/* Reusable components */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded font-medium transition;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+  }
+
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow p-4;
+  }
+
+  .input {
+    @apply w-full p-2 border rounded dark:bg-gray-700;
+  }
+}

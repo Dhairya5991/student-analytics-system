@@ -1,0 +1,27 @@
+{
+  "name": "student-analytics-backend",
+  "version": "1.0.0",
+  "description": "DevOps-based Student Analytics System Backend (Node.js, Express, PostgreSQL)",
+  "type": "module",
+
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "echo \"Lint step placeholder\"",
+    "health": "curl http://localhost:5000/health"
+  },
+
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.5"
+  },
+
+  "engines": {
+    "node": ">=18"
+  }
+}
