@@ -6,6 +6,7 @@ import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import healthRoutes from "./routes/health.routes.js";
+import { register, httpRequestDuration } from "./metrics.js";
 
 dotenv.config();
 
@@ -25,12 +26,29 @@ app.use(
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
+app.use((req, res, next) => {
+  const end = httpRequestDuration.startTimer();
+  res.on("finish", () => {
+    end({
+      method: req.method,
+      route: req.originalUrl,
+      status: res.statusCode,
+    });
+  });
+  next();
+});
+
 /* =========================
    Routes
 ========================= */
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/health", healthRoutes);
+
+app.get("/metrics", async (req, res) => {
+  res.set("Content-Type", register.contentType);
+  res.end(await register.metrics());
+});
 
 /* =========================
    404 Handler
